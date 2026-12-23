@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday Sudu</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: white;
+      text-align: center;
+      font-family: "Trebuchet MS", sans-serif;
+      background: radial-gradient(circle at top, #714678, #23132f 70%);
+    }
+
+    .card {
+      width: min(92vw, 620px);
+      margin: 20px;
+      padding: 30px 22px;
+      border-radius: 28px;
+      background: #ffffff14;
+      border: 1px solid #ffffff35;
+      box-shadow: 0 20px 80px #0005;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      margin: 12px 0;
+    }
+
+    p { font-size: 1.1rem; line-height: 1.55; }
+
+    input, button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 1rem;
+    }
+
+    input {
+      width: min(100%, 280px);
+      margin: 8px;
+    }
+
+    button {
+      color: #35183a;
+      background: #ffd6ef;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 22px #ffb8df55;
+    }
+
+    .hidden { display: none; }
+
+    .cake {
+      font-size: 7rem;
+      animation: bob 1.5s infinite ease-in-out;
+    }
+
+    .cake-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #flame {
+      font-size: 2.5rem;
+      cursor: pointer;
+      animation: flicker 0.45s infinite alternate;
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    #flame.out {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.2);
+      pointer-events: none;
+    }
+
+    .memory-intro {
+      color: #ffd6ef;
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+      animation: fade-in 1s ease both;
+    }
+
+    .memory-title {
+      color: #fff2fa;
+      text-shadow: 0 0 22px #ff9bd4aa;
+      animation: title-pop 0.8s ease both;
+    }
+
+    .memory-message {
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+
+    .memory-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 490px;
+      margin: 25px auto;
+      align-items: center;
+    }
+
+    .photo {
+      margin: 0;
+      padding: 9px 9px 14px;
+      color: #482344;
+      background: #fff6fb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px #0005;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .photo figcaption {
+      padding-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .photo-one {
+      grid-column: 1 / -1;
+      width: 75%;
+      justify-self: center;
+      transform: rotate(-2deg);
+    }
+
+    .photo-one img { height: 230px; }
+    .photo-two { transform: rotate(-4deg); }
+    .photo-three { transform: rotate(4deg); }
+
+    .love-note {
+      margin: 30px 0 20px;
+      padding: 22px 16px;
+      border-top: 1px solid #ffffff45;
+      border-bottom: 1px solid #ffffff45;
+    }
+
+    .love-note span {
+      color: #ffd6ef;
+      letter-spacing: 2px;
+    }
+
+    .love-note h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+
+    .memory-video {
+      display: block;
+      width: min(100%, 360px);
+      max-height: 65vh;
+      margin: 24px auto;
+      padding: 7px;
+      border: 3px solid #ffd6ef;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffd6ef, #b879c5, #ffe7a8);
+      box-shadow:
+        0 0 0 5px #ffffff20,
+        0 14px 35px #0007,
+        0 0 28px #ffb8df88;
+    }
+
+    .forever-message {
+      margin: 28px auto 10px;
+      padding: 22px 14px;
+      border: 1px solid #ffd6ef88;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffffff12, #ffd6ef20, #ffffff10);
+      box-shadow: 0 0 28px #ffb8df33;
+      animation: love-glow 2s ease-in-out infinite alternate;
+    }
+
+    .forever-message h2 {
+      margin: 10px 0;
+      color: #fff2fa;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      text-shadow: 0 0 16px #ff8ecb99;
+      animation: love-float 2.5s ease-in-out infinite;
+    }
+
+    .forever-message p {
+      margin-bottom: 0;
+      color: #ffd6ef;
+    }
+
+    .sparkle {
+      display: inline-block;
+      animation: sparkle 1.2s ease-in-out infinite alternate;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      animation: rise 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes bob {
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes flicker {
+      from { transform: rotate(-5deg) scale(0.95); }
+      to { transform: rotate(5deg) scale(1.08); }
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes title-pop {
+      from { opacity: 0; transform: translateY(14px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes love-glow {
+      from { box-shadow: 0 0 14px #ffb8df33; }
+      to { box-shadow: 0 0 32px #ffb8df88; }
+    }
+
+    @keyframes love-float {
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes sparkle {
+      from { transform: scale(0.8) rotate(-12deg); opacity: 0.65; }
+      to { transform: scale(1.2) rotate(12deg); opacity: 1; }
+    }
+
+    @media (max-width: 420px) {
+      .memory-collage { gap: 9px; }
+      .photo img { height: 125px; }
+      .photo-one img { height: 190px; }
+      .photo figcaption { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="birthdayMusic" src="birthday.mp3" loop preload="auto"></audio>
+
+  <main class="card">
+    <section id="lock">
+      <div style="font-size: 3rem">💌</div>
+      <h1>A little surprise</h1>
+      <p>Enter the secret password, Sudu 💕</p>
+      <input id="password" type="password" placeholder="Password">
+      <button onclick="unlock()">Open surprise</button>
+      <p id="error" class="hidden">Wrong password. Try again 💗</p>
+    </section>
+
+    <section id="countdown" class="hidden">
+      <h1>Get ready, Sudu…</h1>
+      <p id="number" style="font-size: 5rem">3</p>
+    </section>
+
+    <section id="birthday" class="hidden">
+      <div style="font-size: 3rem">🎉🎈✨</div>
+      <h1>Happy Birthday Sudu!</h1>
+      <p>Make a wish, my love 💖</p>
+
+      <div class="cake-scene">
+        <div id="flame" onclick="blow()" title="Tap the flame">🔥</div>
+        <div class="cake">🎂</div>
+      </div>
+
+      <p>Tap the flame to blow out the candle 🕯️</p>
+      <p id="hint"></p>
+    </section>
+
+    <section id="date" class="hidden">
+      <div style="font-size: 4rem">💝</div>
+      <h1>Shall we meet?</h1>
+      <p>Choose a date you would like to meet:</p>
+
+      <input id="meetDate" type="date" aria-label="Meeting date">
+      <br>
+
+      <button onclick="chooseDate()">This date works for me</button>
+      <p id="dateMessage"></p>
+
+      <button onclick="sendDateBySms()">Send my chosen date by SMS 💌</button>
+      <br>
+      <button onclick="goToMemories()">Next ➜</button>
+    </section>
+
+    <section id="memories" class="hidden">
+      <div class="memory-intro">💌 A little box of us 💌</div>
+      <h1 class="memory-title">Our Beautiful Memories</h1>
+
+      <p class="memory-message">
+        Every moment with you becomes a memory I want to keep forever ✨
+      </p>
+
+      <div class="memory-collage">
+        <figure class="photo photo-one">
+          <img src="photo1.jpg" alt="Our first special memory">
+          <figcaption>My favorite smile 💕</figcaption>
+        </figure>
+
+        <figure class="photo photo-two">
+          <img src="photo2.jpg" alt="A happy moment together">
+          <figcaption>Us being us 🌷</figcaption>
+        </figure>
+
+        <figure class="photo photo-three">
+          <img src="photo3.jpg" alt="Another lovely memory">
+          <figcaption>Always in my heart 💖</figcaption>
+        </figure>
+      </div>
+
+      <div class="love-note">
+        <span>For you, Sudu</span>
+        <h2>I love you, my love ❤️</h2>
+        <p>
+          Here’s to all the lovely moments we’ve shared—and all the ones still to come.
+        </p>
+      </div>
+
+      <button id="playVideoButton" onclick="playVideo()">
+        ▶ Play our special video
+      </button>
+
+      <video id="memoryVideo" class="memory-video hidden" controls playsinline>
+        <source src="memory.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+
+      <div class="forever-message">
+        <span class="sparkle">✨</span>
+        <h2>I love you forever, Bubu ❤️</h2>
+        <p>I am your loving Sudu 💕</p>
+        <span class="sparkle">✨</span>
+      </div><div class="goodbye">
+  <button onclick="finishSurprise()">Thank you, Sudu 💖</button>
+  <p>Sorry if anything went wrong 💌</p>
+</div>
+
+    </section>
+  </main>
+
+  <script>
+    const SECRET_PASSWORD = "otuwa24";
+    const PHONE_NUMBER = "94704302970";
+
+    function unlock() {
+      const enteredPassword =
+        document.getElementById("password").value;
+      const errorMessage = document.getElementById("error");
+
+      if (enteredPassword === SECRET_PASSWORD) {
+        errorMessage.classList.add("hidden");
+        document.getElementById("lock").classList.add("hidden");
+        document.getElementById("countdown").classList.remove("hidden");
+
+        const music = document.getElementById("birthdayMusic");
+        music.play().catch(() => {
+          // If the browser blocks music, use the audio controls.
+        });
+
+        let number = 3;
+        document.getElementById("number").textContent = number;
+
+        const timer = setInterval(() => {
+          number--;
+
+          if (number > 0) {
+            document.getElementById("number").textContent = number;
+          } else {
+            clearInterval(timer);
+            document.getElementById("countdown").classList.add("hidden");
+            document.getElementById("birthday").classList.remove("hidden");
+            celebrate();
+          }
+        }, 1000);
+      } else {
+        errorMessage.classList.remove("hidden");
+      }
+    }
+
+    function blow() {
+      const flame = document.getElementById("flame");
+
+      if (flame.classList.contains("out")) return;
+
+      flame.classList.add("out");
+      document.getElementById("hint").textContent =
+        "The candle is out! Choose a day to meet 🎂";
+
+      setTimeout(() => {
+        document.getElementById("birthday").classList.add("hidden");
+        document.getElementById("date").classList.remove("hidden");
+      }, 1800);
+    }
+
+    function chooseDate() {
+      const dateValue = document.getElementById("meetDate").value;
+      const message = document.getElementById("dateMessage");
+
+      if (!dateValue) {
+        message.textContent = "Please choose a date first 💕";
+        return;
+      }
+
+      const chosenDate = new Date(dateValue + "T00:00:00");
+      const formattedDate = chosenDate.toLocaleDateString("en", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      message.textContent =
+        "Your chosen date: " + formattedDate + " 💖";
+    }
+
+    function sendDateBySms() {
+      const dateValue = document.getElementById("meetDate").value;
+      const message = document.getElementById("dateMessage");
+
+      if (!dateValue) {
+        message.textContent = "Please choose a date first 💕";
+        return;
+      }
+
+      const chosenDate = new Date(dateValue + "T00:00:00");
+      const formattedDate = chosenDate.toLocaleDateString("en", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const smsText =
+        "I chose " + formattedDate + " as our meeting date 💖";
+
+      window.location.href =
+        "sms:" + PHONE_NUMBER + "?body=" +
+        encodeURIComponent(smsText);
+    }
+
+    function goToMemories() {
+      const dateValue = document.getElementById("meetDate").value;
+      const message = document.getElementById("dateMessage");
+
+      if (!dateValue) {
+        message.textContent = "Please choose a date first 💕";
+        return;
+      }
+
+      const chosenDate = new Date(dateValue + "T00:00:00");
+      const formattedDate = chosenDate.toLocaleDateString("en", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      message.textContent =
+        "Your chosen date: " + formattedDate + " 💖";
+
+      document.getElementById("date").classList.add("hidden");
+      document.getElementById("memories").classList.remove("hidden");
+    }
+
+    function playVideo() {
+      const video = document.getElementById("memoryVideo");
+      video.classList.remove("hidden");
+      video.play().catch(() => {
+        // If playback does not start, tap the video play control.
+      });
+    }
+
+    function celebrate() {
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("span");
+          heart.className = "heart";
+          heart.textContent = ["💖", "💕", "✨", "🎉"][
+            Math.floor(Math.random() * 4)
+          ];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 18 + Math.random() * 24 + "px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 5000);
+        }, i * 120);
+      }
+    }
+    function finishSurprise() {
+  document.querySelector(".goodbye").innerHTML =
+    "<p class='goodbye-message'>Thank you for being my special person, Sudu 💖<br>Sorry if anything went wrong. I love you forever, Bubu ❤️</p>";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+  </script>
+</body>
+</html>
